@@ -22,15 +22,23 @@ Every repository's `.github/renovate.json`:
 }
 ```
 
-The preset: starts from `config:best-practices`; pins GitHub Actions and reusable workflows by digest;
-automerges minor, patch and digest updates once required checks pass (0.x minors are treated as
-breaking and wait for a person); waits 3 days after a release (`minimumReleaseAge`) except for
-security fixes; raises OSV vulnerability alerts; refreshes `Cargo.lock` weekly; proposes Rust
-(`rust-toolchain.toml` and the Containerfile build image together, as one PR) on Mondays after
-09:00 UTC only, after the weekly `devenv update` that brings the version into `devenv.lock`
-(rust-overlay); uses Conventional Commit messages (`chore(deps): ...`). App repositories add one rule
-of their own: `platform-kit` updates are `fix(deps)`, so release-please releases them (the render of
-what the app deploys changes; `chore` releases nothing).
+The preset:
+
+- starts from `config:best-practices`;
+- pins GitHub Actions and reusable workflows by digest;
+- automerges minor, patch and digest updates once the required checks pass; 0.x minors count as
+  breaking and wait for a person;
+- waits 3 days after a release (`minimumReleaseAge`), except for security fixes, and raises OSV
+  vulnerability alerts;
+- refreshes `Cargo.lock` weekly;
+- proposes Rust (`rust-toolchain.toml` and the Containerfile build image together, as one PR) on
+  Mondays after 09:00 UTC only, after the weekly `devenv update` has brought the version into
+  `devenv.lock` (rust-overlay);
+- writes Conventional Commit messages (`chore(deps): ...`).
+
+App repositories add one rule of their own: `platform-kit` updates are `fix(deps)`, so
+release-please releases them. The render of what the app deploys changes, and `chore` releases
+nothing.
 
 Custom managers:
 
