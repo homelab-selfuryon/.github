@@ -7,7 +7,7 @@
   "semanticCommits": "enabled",
   "semanticCommitType": "chore",
   "semanticCommitScope": "deps",
-  "dependencyDashboard": true,
+  "dependencyDashboard": { "enabled": true },
   "labels": ["renovate"],
   "prHourlyLimit": 6,
   "osvVulnerabilityAlerts": true,
