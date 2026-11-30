@@ -17,7 +17,7 @@ repository without its own copy.
 ## Commands
 
 ```sh
-devenv shell -- renovate-config-validator default.json .github/renovate.json
+devenv shell -- renovate-config-validator --strict default.json .github/renovate.json
 devenv shell -- actionlint
 devenv shell -- zizmor .github/workflows
 ```

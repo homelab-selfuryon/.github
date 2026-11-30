@@ -31,7 +31,7 @@ jobs:
       - name: Formatting (treefmt)
         run: devenv shell -- treefmt --ci
       - name: Validate the Renovate preset
-        run: devenv shell -- renovate-config-validator default.json .github/renovate.json
+        run: devenv shell -- renovate-config-validator --strict default.json .github/renovate.json
       - name: actionlint
         run: devenv shell -- actionlint
       - name: zizmor
