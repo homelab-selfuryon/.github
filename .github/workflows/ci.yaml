@@ -31,7 +31,9 @@ jobs:
       - name: Formatting (treefmt)
         run: devenv shell -- treefmt --ci
       - name: Validate the Renovate preset
-        run: devenv shell -- renovate-config-validator --strict default.json .github/renovate.json
+        run: devenv shell -- renovate-config-validator --strict default.json tiers.json .github/renovate.json
+      - name: tiers.json is generated from catalog.json
+        run: devenv shell -- bash -c 'scripts/tiers.sh && git diff --exit-code tiers.json'
       - name: actionlint
         run: devenv shell -- actionlint
       - name: zizmor
