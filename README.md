@@ -40,6 +40,24 @@ App repositories add one rule of their own: `platform-kit` updates are `fix(deps
 release-please releases them. The render of what the app deploys changes, and `chore` releases
 nothing.
 
+### platform-kit release waves
+
+A platform-kit release does not reach every app at once:
+
+| Apps                            | Get the update           | Merged                                 |
+| ------------------------------- | ------------------------ | -------------------------------------- |
+| tier-3 and non-app repositories | right away               | by Renovate, when every check is green |
+| tier-2                          | 2 days after the release | the same                               |
+| tier-1                          | 5 days after the release | the same                               |
+
+- The tiers come from the catalog: its CI sends `catalog.json` (this repository's view: the tier of
+  each app) as a `catalog/sync` PR, together with the `tiers.json` that `scripts/tiers.sh` writes
+  from it. CI checks that the two match.
+- Renovate merges platform-kit updates itself (`platformAutomerge: false`), so it waits for every
+  check, not only the required one. An app's `render-diff` job (github-workflows) fails a Renovate
+  PR whose update changes what the app deploys: such a PR waits for a person, who reads the diff in
+  the job summary.
+
 Custom managers:
 
 - `cue.mod/module.cue`: `"github.com/homelab-selfuryon/<repo>@v0": { v: "vX.Y.Z" }` is looked up in the

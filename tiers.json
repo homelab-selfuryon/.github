@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Generated from catalog.json by scripts/tiers.sh; do not edit. Release waves of platform-kit by the tier of each app.",
+  "packageRules": [
+    {
+      "description": "platform-kit reaches every repository right away, except the apps of the waves below.",
+      "matchPackageNames": [
+        "homelab-selfuryon/platform-kit"
+      ],
+      "minimumReleaseAge": null
+    }
+  ]
+}

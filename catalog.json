@@ -1,0 +1,10 @@
+{
+  "apps": {
+    "notes-api": {
+      "tier": "tier-3"
+    },
+    "notes-stats": {
+      "tier": "tier-3"
+    }
+  }
+}

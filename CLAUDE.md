@@ -11,13 +11,16 @@ repository without its own copy.
 - `default.json` — the shared Renovate preset, used as `local>homelab-selfuryon/.github`. Repositories
   extend it from their `.github/renovate.json` and add only repo-specific rules. It holds the custom regex
   managers for `cue.mod/module.cue` deps, devenv inputs and `DEVENV_VERSION`.
+- `tiers.json` — platform-kit release waves by app tier, generated from `catalog.json` (the catalog's
+  view, sent by its CI) by `scripts/tiers.sh`; never edited by hand.
 - `.github/workflows/ci.yaml` — validates the preset, actionlint, zizmor; job `final-check` is the
   required check.
 
 ## Commands
 
 ```sh
-devenv shell -- renovate-config-validator --strict default.json .github/renovate.json
+devenv shell -- renovate-config-validator --strict default.json tiers.json .github/renovate.json
+devenv shell -- scripts/tiers.sh                  # tiers.json from catalog.json
 devenv shell -- actionlint
 devenv shell -- zizmor .github/workflows
 ```
