@@ -102,12 +102,12 @@
       "schedule": ["* 9-23 * * 1"]
     },
     {
-      "description": "rust-toolchain.toml follows the Docker image, not the Rust releases: the version comes from the tags of the official `rust` image that have the build stage's variant (`-slim-bookworm`), so the toolchain is proposed only once the Containerfile can move with it in the same PR.",
+      "description": "rust-toolchain.toml follows the Docker image, not the Rust releases: the version comes from the tags of the official `rust` image that have the build stage's variant (`-slim-trixie`), so the toolchain is proposed only once the Containerfile can move with it in the same PR.",
       "matchDepTypes": ["toolchain"],
       "matchDepNames": ["rust"],
       "overrideDatasource": "docker",
       "overridePackageName": "rust",
-      "extractVersion": "^(?<version>\\d+\\.\\d+\\.\\d+)-slim-bookworm$",
+      "extractVersion": "^(?<version>\\d+\\.\\d+\\.\\d+)-slim-trixie$",
       "versioning": "semver"
     },
     {
