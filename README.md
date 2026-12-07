@@ -34,7 +34,8 @@ The preset:
 - proposes Rust (`rust-toolchain.toml` and the Containerfile build image together, as one PR) on
   Mondays after 09:00 UTC only, after the weekly `devenv update` has brought the version into
   `devenv.lock` (rust-overlay);
-- writes Conventional Commit messages (`chore(deps): ...`).
+- writes Conventional Commit messages (`chore(deps): ...`; security fixes `fix(deps): ...`, so
+  release-please cuts a patch release of the app).
 
 App repositories add one rule of their own: `platform-kit` updates are `fix(deps)`, so
 release-please releases them. The render of what the app deploys changes, and `chore` releases
