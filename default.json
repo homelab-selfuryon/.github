@@ -18,7 +18,8 @@
     "minimumReleaseAge": null,
     "labels": ["renovate", "security"],
     "prCreation": "immediate",
-    "description": "Security fixes skip the minimumReleaseAge soak and the hourly limit."
+    "semanticCommitType": "fix",
+    "description": "Security fixes skip the minimumReleaseAge soak and the hourly limit, and are `fix(deps)`: release-please cuts a patch release of the app, so the fix ships without waiting for another change."
   },
   "lockFileMaintenance": {
     "enabled": true,
